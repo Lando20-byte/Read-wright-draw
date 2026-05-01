@@ -1,4 +1,4 @@
-# Read-wright-draw
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -29,6 +29,9 @@
     font-size: 1em;
     cursor: pointer;
   }
+  #reading-score {
+    font-weight: bold;
+  }
   #writing-area {
     width: 100%;
     height: 100px;
@@ -48,6 +51,7 @@
   <div class="activity">
     <div id="reading-text">Welcome! Click "Next" to start reading practice.</div>
     <button id="reading-next">Next</button>
+    <p>Points: <span id="reading-score">0</span></p>
   </div>
 </div>
 
@@ -71,23 +75,43 @@
 </div>
 
 <script>
-  // Reading Practice
+  // Reading Practice with harder passages and points
   const readingTexts = [
-    "The quick brown fox jumps over the lazy dog.",
-    "Learning to read is fun and exciting!",
-    "Practice makes perfect. Keep reading every day!"
+    {
+      text: "The quick brown fox jumps over the lazy dog.",
+      points: 1
+    },
+    {
+      text: "In the midst of chaos, there is also opportunity. Seize the moment and learn from every experience.",
+      points: 3
+    },
+    {
+      text: "Mathematics is not about numbers, equations, computations, or algorithms: it is about understanding.",
+      points: 4
+    },
+    {
+      text: "The history of science is a story of discovery, curiosity, and perseverance. Keep exploring new ideas.",
+      points: 5
+    }
   ];
   let readingIndex = 0;
+  let totalPoints = 0;
   const readingTextDiv = document.getElementById('reading-text');
   const readingNextBtn = document.getElementById('reading-next');
+  const readingScoreSpan = document.getElementById('reading-score');
 
   readingNextBtn.addEventListener('click', () => {
-    readingTextDiv.textContent = readingTexts[readingIndex];
+    const current = readingTexts[readingIndex];
+    readingTextDiv.textContent = current.text;
+    // Add points for correct reading (simulate correct reading)
+    totalPoints += current.points;
+    readingScoreSpan.textContent = totalPoints;
     readingIndex = (readingIndex + 1) % readingTexts.length;
   });
 
   // Initialize first reading
   readingTextDiv.textContent = "Welcome! Click 'Next' to start reading practice.";
+  document.getElementById('reading-score').textContent = totalPoints;
 
   // Writing Practice
   const submitWritingBtn = document.getElementById('submit-writing');
