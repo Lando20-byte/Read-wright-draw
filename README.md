@@ -1,1 +1,135 @@
 # Read-wright-draw
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Educational Practice Website</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  h1 {
+    text-align: center;
+  }
+  .section {
+    margin-bottom: 40px;
+  }
+  .activity {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  #reading-text {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+  }
+  button {
+    padding: 8px 16px;
+    font-size: 1em;
+    cursor: pointer;
+  }
+  #writing-area {
+    width: 100%;
+    height: 100px;
+  }
+  #drawing-canvas {
+    border: 1px solid #000;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+
+<h1>Educational Practice Website</h1>
+
+<div class="section" id="reading-section">
+  <h2>Reading Practice</h2>
+  <div class="activity">
+    <div id="reading-text">Welcome! Click "Next" to start reading practice.</div>
+    <button id="reading-next">Next</button>
+  </div>
+</div>
+
+<div class="section" id="writing-section">
+  <h2>Writing Practice</h2>
+  <div class="activity">
+    <p>Write your practice sentence below:</p>
+    <textarea id="writing-area" placeholder="Type your sentence here..."></textarea>
+    <br/><br/>
+    <button id="submit-writing">Submit</button>
+  </div>
+</div>
+
+<div class="section" id="drawing-section">
+  <h2>Drawing Practice</h2>
+  <div class="activity">
+    <canvas id="drawing-canvas" width="400" height="300"></canvas>
+    <br/>
+    <button id="clear-canvas">Clear Drawing</button>
+  </div>
+</div>
+
+<script>
+  // Reading Practice
+  const readingTexts = [
+    "The quick brown fox jumps over the lazy dog.",
+    "Learning to read is fun and exciting!",
+    "Practice makes perfect. Keep reading every day!"
+  ];
+  let readingIndex = 0;
+  const readingTextDiv = document.getElementById('reading-text');
+  const readingNextBtn = document.getElementById('reading-next');
+
+  readingNextBtn.addEventListener('click', () => {
+    readingTextDiv.textContent = readingTexts[readingIndex];
+    readingIndex = (readingIndex + 1) % readingTexts.length;
+  });
+
+  // Initialize first reading
+  readingTextDiv.textContent = "Welcome! Click 'Next' to start reading practice.";
+
+  // Writing Practice
+  const submitWritingBtn = document.getElementById('submit-writing');
+  const writingArea = document.getElementById('writing-area');
+
+  submitWritingBtn.addEventListener('click', () => {
+    const userText = writingArea.value.trim();
+    if (userText) {
+      alert("Great job! You wrote: " + userText);
+      writingArea.value = '';
+    } else {
+      alert("Please write something before submitting.");
+    }
+  });
+
+  // Drawing Practice
+  const canvas = document.getElementById('drawing-canvas');
+  const ctx = canvas.getContext('2d');
+  let isDrawing = false;
+
+  canvas.addEventListener('mousedown', () => { isDrawing = true; });
+  canvas.addEventListener('mouseup', () => { isDrawing = false; ctx.beginPath(); });
+  canvas.addEventListener('mouseout', () => { isDrawing = false; ctx.beginPath(); });
+
+  canvas.addEventListener('mousemove', draw);
+  
+  function draw(e) {
+    if (!isDrawing) return;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#000';
+
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+  }
+
+  document.getElementById('clear-canvas').addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  });
+</script>
+
+</body>
+</html>
