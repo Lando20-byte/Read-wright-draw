@@ -28,6 +28,7 @@
     padding: 8px 16px;
     font-size: 1em;
     cursor: pointer;
+    margin-top: 10px;
   }
   #reading-score {
     font-weight: bold;
@@ -71,6 +72,7 @@
     <canvas id="drawing-canvas" width="400" height="300"></canvas>
     <br/>
     <button id="clear-canvas">Clear Drawing</button>
+    <button id="draw-star">Draw a Star</button>
   </div>
 </div>
 
@@ -135,9 +137,8 @@
   canvas.addEventListener('mousedown', () => { isDrawing = true; });
   canvas.addEventListener('mouseup', () => { isDrawing = false; ctx.beginPath(); });
   canvas.addEventListener('mouseout', () => { isDrawing = false; ctx.beginPath(); });
-
   canvas.addEventListener('mousemove', draw);
-  
+
   function draw(e) {
     if (!isDrawing) return;
     ctx.lineWidth = 3;
@@ -153,6 +154,36 @@
   document.getElementById('clear-canvas').addEventListener('click', () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   });
+
+  // Draw a specific shape (Star)
+  document.getElementById('draw-star').addEventListener('click', () => {
+    drawStar();
+  });
+
+  function drawStar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const spikes = 5;
+    const outerRadius = 100;
+    const innerRadius = 50;
+    let rot = Math.PI / 2 * 3;
+    let step = Math.PI / spikes;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerRadius);
+    for (let i = 0; i < spikes; i++) {
+      ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+      rot += step;
+
+      ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+      rot += step;
+    }
+    ctx.lineTo(cx, cy - outerRadius);
+    ctx.closePath();
+    ctx.fillStyle = 'gold';
+    ctx.fill();
+  }
 </script>
 
 </body>
